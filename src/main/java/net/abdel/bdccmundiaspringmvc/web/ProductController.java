@@ -24,9 +24,15 @@ public class ProductController {
 
     @GetMapping("/user/index")
     @PreAuthorize("hasRole('USER')")
-    public String index(Model model) {
-        List<Product> products = productRepository.findAll();
+    public String index(
+            Model model,
+            @RequestParam(name = "keyword", defaultValue = "") String keyword) {
+        String trimmed = keyword.trim();
+        List<Product> products = trimmed.isEmpty()
+                ? productRepository.findAll()
+                : productRepository.findByNameContainsIgnoreCase(trimmed);
         model.addAttribute("productList", products);
+        model.addAttribute("keyword", trimmed);
         return "products";
     }
 
@@ -37,15 +43,26 @@ public class ProductController {
 
     @PostMapping("/admin/delete")
     @PreAuthorize("hasRole('ADMIN')")
-    public String delete(@RequestParam(name = "id") Long id) {
+    public String delete(
+            @RequestParam(name = "id") Long id,
+            @RequestParam(name = "keyword", defaultValue = "") String keyword) {
         productRepository.deleteById(id);
-        return "redirect:/user/index";
+        return "redirect:/user/index?keyword=" + keyword;
     }
 
     @GetMapping("/admin/newProduct")
     @PreAuthorize("hasRole('ADMIN')")
     public String newProduct(Model model) {
         model.addAttribute("product", new Product());
+        return "new-product";
+    }
+
+    @GetMapping("/admin/editProduct")
+    @PreAuthorize("hasRole('ADMIN')")
+    public String editProduct(@RequestParam(name = "id") Long id, Model model) {
+        Product product = productRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Product not found: " + id));
+        model.addAttribute("product", product);
         return "new-product";
     }
 

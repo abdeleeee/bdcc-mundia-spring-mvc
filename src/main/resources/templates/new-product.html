@@ -5,14 +5,16 @@
       layout:decorate="~{layout1}">
 <head>
     <meta charset="UTF-8">
-    <title>New Product</title>
+    <title th:text="${product.id != null} ? 'Edit Product' : 'New Product'">Product Form</title>
 </head>
 <body>
 <div layout:fragment="content1">
     <div class="card shadow-sm">
-        <div class="card-header bg-white fw-semibold">Add a new product</div>
+        <div class="card-header bg-white fw-semibold"
+             th:text="${product.id != null} ? 'Edit product' : 'Add a new product'">Product</div>
         <div class="card-body">
             <form method="post" th:action="@{/admin/saveProduct}" th:object="${product}">
+                <input type="hidden" th:field="*{id}">
                 <div class="mb-3">
                     <label class="form-label" for="name">Name</label>
                     <input id="name" class="form-control" type="text" th:field="*{name}">
