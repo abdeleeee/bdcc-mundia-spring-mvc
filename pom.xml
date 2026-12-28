@@ -8,7 +8,7 @@
         <version>4.1.2</version>
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
-    <groupId>net.ayman</groupId>
+    <groupId>net.abdel</groupId>
     <artifactId>bdcc-mundia-spring-mvc</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <name>bdcc-mundia-spring-mvc</name>
@@ -153,6 +153,7 @@
                                 <path>
                                     <groupId>org.projectlombok</groupId>
                                     <artifactId>lombok</artifactId>
+                                    <version>1.18.46</version>
                                 </path>
                             </annotationProcessorPaths>
                         </configuration>

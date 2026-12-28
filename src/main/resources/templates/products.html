@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"
+<html lang="fr"
       xmlns:th="http://www.thymeleaf.org"
       xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
       xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
@@ -9,28 +9,42 @@
     <title>Products</title>
 </head>
 <body>
- <div class="p-3" layout:fragment="content1">
-     <div class="p-3" sec:authorize="hasRole('ADMIN')">
-         <a class="btn btn-primary" th:href="@{/admin/newProduct}">New Product</a>
-     </div>
-     <table class="table">
-         <thead>
-            <th>ID</th><th>Name</th><th>Price</th><th>Quantity</th>
-         </thead>
-         <tbody>
-            <tr th:each="p:${productList}">
-                <td th:text="${p.id}"></td>
-                <td th:text="${p.name}"></td>
-                <td th:text="${p.price}"></td>
-                <td th:text="${p.quantity}"></td>
-                <td sec:authorize="hasRole('ADMIN')">
-                    <form method="delete" th:action="@{/admin/delete(id=${p.id})}">
-                       <button type="submit" class="btn btn-danger">Delete</button>
-                    </form>
-                </td>
-            </tr>
-         </tbody>
-     </table>
- </div>
+<div layout:fragment="content1">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3 class="mb-0">Products List</h3>
+        <div sec:authorize="hasRole('ADMIN')">
+            <a class="btn btn-primary" th:href="@{/admin/newProduct}">New Product</a>
+        </div>
+    </div>
+    <div class="card shadow-sm">
+        <div class="card-body p-0">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Price</th>
+                    <th>Quantity</th>
+                    <th sec:authorize="hasRole('ADMIN')">Action</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="p : ${productList}">
+                    <td th:text="${p.id}"></td>
+                    <td th:text="${p.name}"></td>
+                    <td th:text="${p.price}"></td>
+                    <td th:text="${p.quantity}"></td>
+                    <td sec:authorize="hasRole('ADMIN')">
+                        <form method="post" th:action="@{/admin/delete(id=${p.id})}"
+                              onsubmit="return confirm('Supprimer ce produit ?');">
+                            <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
 </body>
 </html>

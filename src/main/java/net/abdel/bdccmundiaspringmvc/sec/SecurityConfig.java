@@ -18,33 +18,30 @@ import org.springframework.security.web.SecurityFilterChain;
 public class SecurityConfig {
 
     @Bean
-    public PasswordEncoder passwordEncoder(){
+    public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
 
     @Bean
-    public InMemoryUserDetailsManager inMemoryUserDetailsManager(){
-        PasswordEncoder encoder = passwordEncoder();
-        System.out.println("========");
-        String encodedPWD = encoder.encode("123456");
-        System.out.println(encodedPWD);
-        System.out.println("=========");
+    public InMemoryUserDetailsManager inMemoryUserDetailsManager(PasswordEncoder passwordEncoder) {
         return new InMemoryUserDetailsManager(
-                User.withUsername("user1").password(passwordEncoder().encode("1234")).roles("USER").build(),
-                User.withUsername("user2").password(passwordEncoder().encode("1234")).roles("USER").build(),
-                User.withUsername("admin").password(passwordEncoder().encode("1234")).roles("USER", "ADMIN").build()
+                User.withUsername("user1").password(passwordEncoder.encode("1234")).roles("USER").build(),
+                User.withUsername("user2").password(passwordEncoder.encode("1234")).roles("USER").build(),
+                User.withUsername("admin").password(passwordEncoder.encode("1234")).roles("USER", "ADMIN").build()
         );
     }
+
     @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception{
+    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         return http
-                .formLogin(fl->fl.loginPage("/login").permitAll())
+                .formLogin(fl -> fl.loginPage("/login").defaultSuccessUrl("/user/index", true).permitAll())
+                .logout(lo -> lo.logoutSuccessUrl("/login?logout").permitAll())
                 .csrf(Customizer.withDefaults())
-                //.authorizeHttpRequests(ar-> ar.requestMatchers("/user/**").hasRole("USER"))
-                //.authorizeHttpRequests(ar -> ar.requestMatchers("/admin/**").hasRole("ADMIN"))
-                .authorizeHttpRequests(ar -> ar.requestMatchers("/public/**", "/webjars/**").permitAll())
-                .authorizeHttpRequests(ar->ar.anyRequest().authenticated())
-                .exceptionHandling(eh->eh.accessDeniedPage("/notAuthorized"))
+                .authorizeHttpRequests(ar -> ar
+                        .requestMatchers("/public/**", "/webjars/**").permitAll()
+                        .anyRequest().authenticated()
+                )
+                .exceptionHandling(eh -> eh.accessDeniedPage("/notAuthorized"))
                 .build();
     }
 }

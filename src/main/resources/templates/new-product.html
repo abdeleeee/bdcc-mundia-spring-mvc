@@ -1,35 +1,38 @@
 <!DOCTYPE html>
-<html lang="en"
+<html lang="fr"
       xmlns:th="http://www.thymeleaf.org"
       xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
       layout:decorate="~{layout1}">
->
 <head>
     <meta charset="UTF-8">
-    <title>Products</title>
+    <title>New Product</title>
 </head>
 <body>
- <div class="p-3" layout:fragment="content1">
-    <form method="post" th:action="@{/admin/saveProduct}">
-        <div class="mb-3">
-            <label class="form-label">Name</label>
-            <input class="form-control" type="text" name="name" th:value="${product.name}">
-            <span class="text-danger" th:errors="${product.name}"></span>
+<div layout:fragment="content1">
+    <div class="card shadow-sm">
+        <div class="card-header bg-white fw-semibold">Add a new product</div>
+        <div class="card-body">
+            <form method="post" th:action="@{/admin/saveProduct}" th:object="${product}">
+                <div class="mb-3">
+                    <label class="form-label" for="name">Name</label>
+                    <input id="name" class="form-control" type="text" th:field="*{name}">
+                    <span class="text-danger small" th:errors="*{name}"></span>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="price">Price</label>
+                    <input id="price" class="form-control" type="number" step="0.01" min="0" th:field="*{price}">
+                    <span class="text-danger small" th:errors="*{price}"></span>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="quantity">Quantity</label>
+                    <input id="quantity" class="form-control" type="number" min="1" th:field="*{quantity}">
+                    <span class="text-danger small" th:errors="*{quantity}"></span>
+                </div>
+                <button type="submit" class="btn btn-primary">Save</button>
+                <a class="btn btn-outline-secondary ms-2" th:href="@{/user/index}">Cancel</a>
+            </form>
         </div>
-        <div class="mb-3">
-            <label class="form-label">Price</label>
-            <input class="form-control" type="text" name="price" th:value="${product.price}">
-            <spa class="text-danger" th:errors="${product.price}"></spa>
-        </div>
-        <div class="mb-3">
-            <label class="form-label">Quantity</label>
-            <input class="form-control" type="text" name="quantity" th:value="${product.quantity}">
-            <span class="text-danger" th:errors="${product.quantity}"></span>
-        </div>
-        <button type="submit" class="btn btn-primary">Save</button>
-    </form>
-
-
- </div>
+    </div>
+</div>
 </body>
 </html>

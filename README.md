@@ -35,7 +35,14 @@ Cloner le dépôt puis, à la racine du projet :
 mvnw.cmd spring-boot:run
 ```
 
-L'application est ensuite accessible sur http://localhost:8080.
+L'application est ensuite accessible sur http://localhost:8094.
+
+### Comptes de démonstration (Spring Security en mémoire)
+
+| Utilisateur | Mot de passe | Rôles |
+|---|---|---|
+| `user1` / `user2` | `1234` | `USER` (consultation) |
+| `admin` | `1234` | `USER`, `ADMIN` (ajout et suppression) |
 
 ### Compiler et exécuter le JAR
 

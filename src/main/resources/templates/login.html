@@ -1,36 +1,39 @@
 <!DOCTYPE html>
-<html lang="en"
-      xmlns:th="http://www.thymeleaf.org"
-      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
-      >
+<html lang="fr"
+      xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Products</title>
+    <title>Authentication</title>
     <link rel="stylesheet" type="text/css" href="/webjars/bootstrap/5.3.8/css/bootstrap.min.css">
 </head>
-<body>
- <div class="p-3" layout:fragment="content1">
-     <div class="row">
-        <div class="col col-md-6 offset-3">
-            <div class="card">
-                <div class="card-header">Authentication</div>
+<body class="bg-light">
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white fw-semibold">Authentication</div>
                 <div class="card-body">
+                    <div th:if="${param.error}" class="alert alert-danger" role="alert">
+                        Identifiants invalides. Veuillez réessayer.
+                    </div>
+                    <div th:if="${param.logout}" class="alert alert-success" role="status">
+                        Vous avez été déconnecté avec succès.
+                    </div>
                     <form method="post" th:action="@{/login}">
                         <div class="mb-3">
-                            <label class="form-label">Username</label>
-                            <input type="text" name="username" class="form-control">
+                            <label class="form-label" for="username">Username</label>
+                            <input id="username" type="text" name="username" class="form-control" required autofocus>
                         </div>
                         <div class="mb-3">
-                            <label class="form-label">Password</label>
-                            <input type="password" name="password" class="form-control">
+                            <label class="form-label" for="password">Password</label>
+                            <input id="password" type="password" name="password" class="form-control" required>
                         </div>
-                        <button class="btn btn-primary">Login</button>
+                        <button type="submit" class="btn btn-primary w-100">Login</button>
                     </form>
                 </div>
             </div>
-
         </div>
-     </div>
- </div>
+    </div>
+</div>
 </body>
 </html>
